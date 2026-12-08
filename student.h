@@ -1,33 +1,32 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
-#include <string>
-using namespace std;
+const int DAYS = 7;
 
-class Student {
-private:
-    string name;
-    int studentID;
-    int semester;
+// One day of the student's hostel life
+struct DayRecord {
     float studyHours;
     float sleepHours;
-    int presentDays;
-    int totalDays;
-
-public:
-    Student();
-
-    void setProfile(string n, int id, int sem);
-    void displayProfile();
-
-    void setStudyHours(float hours);
-    void displayStudyHours();
-
-    void setSleepHours(float hours);
-    void displaySleepHours();
-
-    void markAttendance(bool present);
-    void displayAttendance();
+    bool attended;
 };
+
+// The student and the whole week of records
+struct Student {
+    char name[30];
+    int id;
+    int semester;
+    DayRecord week[DAYS];   // array of structures
+    int daysLogged;         // how many days are filled in
+};
+
+void initStudent(Student *s, const char *name, int id, int semester);
+bool logDay(Student *s, float study, float sleep, bool attended);
+
+float totalStudyHours(const Student *s);
+float averageSleep(const Student *s);
+float attendancePercent(const Student *s);
+int   sleepDeprivedDays(const Student *s);   // days with less than 6 hours sleep
+float performanceScore(const Student *s);    // 0 to 100
+void  displayWeeklySummary(const Student *s);
 
 #endif
